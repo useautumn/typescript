@@ -1,7 +1,7 @@
 import type { Autumn, EventsListParams, QueryParams } from "autumn-js";
 import { wrapSdkCall } from "./utils.js";
 import { toSnakeCase } from "../../utils.js";
-import { EventAggregateArgsType, EventListArgsType, IdentifierOptsType } from "../../types.js";
+import type { EventAggregateArgsType, EventListArgsType, IdentifierOptsType } from "../../types.js";
 
 export const list = async ({
 	autumn,

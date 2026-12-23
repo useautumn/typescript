@@ -5,13 +5,27 @@
 
 ## Setup
 
-> Note: You’ll need Convex v1.25.0+ and `autumn-js` v0.1.24+.
+Use Convex v1.25.0 or later.
 
 #### 1) Install the packages
 
 ```bash
-npm install @useautumn/convex autumn-js 
+npm install @useautumn/convex
 ```
+
+For the React examples below, also install `npm install "autumn-js@^0.1.24"`.
+They import `autumn-js/react`, which was removed in SDK 1.6.
+
+The Convex bundle includes the Autumn client class from this repository's
+0.1.85 SDK. It keeps the API 1.2 request and response formats and the full
+client returned by `getAuthParams()`. The build skips the package root's
+schema exports. Plain Node.js loads the published 0.1.85 SDK on first use so
+its constructor is shared with applications importing that same copy. Convex
+bundles contain their own class. Use the public methods instead of comparing
+constructor identities across bundles.
+
+Build from the monorepo with `pnpm build` in `convex/`. Keep the SDK source
+version and the declaration dependency in sync when upgrading.
 
 #### 2) Set the Autumn secret key in your Convex environment
 

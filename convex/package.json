@@ -20,7 +20,7 @@
 		"dev:backend": "convex dev --typecheck-components",
 		"dev:build": "cd src && npx chokidar '../tsconfig.json' '*.ts' 'react/**/*.ts' 'component/**/*.ts' 'client/**/*.ts' -c 'npm run codegen && npm run build' --initial",
 		"codegen": "convex codegen --component-dir ./src/component",
-		"build": "tsc --project ./tsconfig.build.json",
+		"build": "tsc --project ./tsconfig.build.json && node build-client.mjs",
 		"typecheck": "tsc --noEmit",
 		"clean": "rm -rf dist *.tsbuildinfo",
 		"test": "vitest run --typecheck",
@@ -34,6 +34,14 @@
 		"dist",
 		"src"
 	],
+	"imports": {
+		"#autumn-sdk": {
+			"types": "autumn-js",
+			"convex": "./dist/client/sdk.js",
+			"node": "autumn-js",
+			"default": "./dist/client/sdk.js"
+		}
+	},
 	"exports": {
 		"./package.json": "./package.json",
 		".": {
@@ -55,17 +63,16 @@
 	},
 	"peerDependencies": {
 		"convex": "^1.25.0",
-		"react": "^18.3.1 || ^19.0.0",
-		"autumn-js": "^0.1.24"
+		"react": "^18.3.1 || ^19.0.0"
 	},
 	"devDependencies": {
-		"autumn-js": "workspace:*",
 		"@edge-runtime/vm": "5.0.0",
 		"@eslint/js": "9.29.0",
 		"@types/node": "18.17.0",
 		"chokidar-cli": "3.0.0",
 		"convex": "1.29.3",
 		"convex-test": "0.0.37",
+		"esbuild": "0.25.9",
 		"eslint": "9.29.0",
 		"eslint-plugin-react": "^7.37.5",
 		"eslint-plugin-react-hooks": "^5.2.0",
@@ -79,14 +86,11 @@
 		"vite": "7.1.5",
 		"vitest": "3.2.4"
 	},
-	"peerDependenciesMeta": {
-		"autumn-js": {
-			"optional": false
-		}
-	},
 	"types": "./dist/client/index.d.ts",
 	"module": "./dist/client/index.js",
 	"dependencies": {
-		"convex-helpers": "^0.1.104"
+		"autumn-js": "0.1.85",
+		"convex-helpers": "^0.1.104",
+		"query-string": "^9.2.2"
 	}
 }
