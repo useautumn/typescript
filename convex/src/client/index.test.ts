@@ -126,8 +126,29 @@ test("explicit getAuthParams callers retain the complete old SDK", async () => {
 
 test("respects an application override of getAuthParams", async () => {
   const custom = new Autumn(components.autumn, options);
-  const hook = vi.spyOn(custom, "getAuthParams");
-  vi.stubGlobal("fetch", async () => Response.json({ allowed: false }));
-  await custom.check({}, { featureId: "f" });
-  expect(hook).toHaveBeenCalledOnce();
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  const { autumn } = await client.getAuthParams({ ctx: {} });
+  const data = {
+    allowed: true,
+    customer_id: "override",
+    feature_id: "f",
+    product_id: "pro",
+    required_balance: 1,
+  };
+  const check = vi
+    .spyOn(autumn, "check")
+    .mockResolvedValue({ data, error: null });
+  vi.spyOn(custom, "getAuthParams").mockResolvedValue({
+    autumn,
+    identifierOpts: { customerId: "override" },
+  });
+
+  const result = await custom.check({}, { featureId: "f" });
+  expect(check).toHaveBeenCalledExactlyOnceWith({
+    customer_id: "override",
+    feature_id: "f",
+  });
+  expect(result).toEqual({ data, error: null });
+  expect(fetch).not.toHaveBeenCalled();
 });
