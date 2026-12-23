@@ -34,8 +34,6 @@ import {
 } from "../types.js";
 import type { ComponentApi } from "../component/_generated/component.js";
 
-import { Autumn as AutumnSDK } from "autumn-js";
-
 import * as autumnHelpers from "./helpers/index.js";
 
 // UseApi<typeof api> is an alternative that has jump-to-definition but is
@@ -61,6 +59,7 @@ export class Autumn {
     requireAuth?: boolean;
   }) {
     const identifierOpts = await this.getIdentifierOpts(ctx);
+    const { Autumn: AutumnSDK } = await import("#autumn-sdk");
     const autumn = new AutumnSDK({
       secretKey: this.options.secretKey || process.env.AUTUMN_SECRET_KEY,
       url: this.options.url,
